@@ -1,0 +1,101 @@
+/**
+ * LA TANDA - Light Theme CSS Variables Override
+ * Complete light theme for issue #84
+ * 
+ * Usage: Add <link rel="stylesheet" href="css/theme-light.css"> to <head>
+ */
+
+/* Light Theme - Clean and Professional */
+[data-theme="light"] {
+    /* Text Colors */
+    --text-primary: #1a1a2e;
+    --text-secondary: #4a4a68;
+    --text-accent: #00a896;
+    
+    /* Background Colors */
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #e9ecef;
+    --bg-card: rgba(255, 255, 255, 0.95);
+    
+    /* Borders */
+    --border-card: rgba(0, 0, 0, 0.1);
+    --border-accent: rgba(0, 168, 150, 0.3);
+    
+    /* Header */
+    --lt-header-bg: rgba(255, 255, 255, 0.95);
+    --lt-bg-dark: #ffffff;
+    --lt-bg-card: #ffffff;
+    --lt-text-primary: #24292f;
+    --lt-text-secondary: #57606a;
+    --lt-border: #d0d7de;
+    
+    /* Keep accent color (cyan works in light too) */
+    --tanda-cyan: #00a896;
+    --tanda-cyan-light: #00d4aa;
+    --tanda-cyan-dark: #008f7f;
+    
+    /* Glassmorphism adjustments for light */
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    
+    /* Shadows for light mode */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+    
+    /* Status colors (keep same logic) */
+    --success-color: #1a7f37;
+    --warning-color: #9a6700;
+    --error-color: #cf222e;
+    
+    /* Gradients for light */
+    --gradient-start: #f8f9fa;
+    --gradient-end: #e9ecef;
+}
+
+/* Smooth transitions for theme toggle */
+[data-theme="light"],
+[data-theme="light"] * {
+    transition: 
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease !important;
+}
+
+/* Exclude animated backgrounds from transition */
+[data-theme="light"] .bg-effects *,
+[data-theme="light"] body::before,
+[data-theme="light"] body::after {
+    transition: none !important;
+}
+
+/* Header button styles for theme toggle */
+[data-theme="light"] .lt-header-btn {
+    background: rgba(0, 0, 0, 0.05);
+    color: #1a1a2e;
+}
+
+[data-theme="light"] .lt-header-btn:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Wallet display adjustments */
+[data-theme="light"] .lt-wallet {
+    background: rgba(0, 168, 150, 0.1);
+    border-color: rgba(0, 168, 150, 0.2);
+}
+
+/* Sidebar adjustments */
+[data-theme="light"] .sidebar {
+    background: #ffffff;
+    border-right-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .nav-menu-item {
+    color: #1a1a2e;
+}
+
+[data-theme="light"] .nav-menu-item:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
