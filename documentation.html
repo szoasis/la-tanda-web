@@ -1,35 +1,36 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <script type="module" crossorigin src="/assets/js/polyfills--1Z-T_Bc.js"></script>
-
     <meta charset="UTF-8">
-    <!-- Resource Optimization -->
-    <!-- DNS Prefetch for external resources -->
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación para Desarrolladores - La Tanda</title>
     
-    <!-- Preconnect to critical origins -->
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Documentación - La Tanda Web3</title>
-    <!-- Critical CSS: Font Awesome with async loading -->
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" crossorigin="anonymous" onload="this.onload=null;this.rel=stylesheet">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    
     <style>
         :root {
             --tanda-cyan: #00FFFF;
             --tanda-cyan-light: #7FFFD8;
             --text-primary: #f8fafc;
             --text-secondary: rgba(248, 250, 252, 0.7);
+            --text-muted: rgba(248, 250, 252, 0.5);
             --bg-primary: #0f172a;
             --bg-secondary: #1e293b;
             --bg-card: rgba(30, 41, 59, 0.8);
+            --bg-card-hover: rgba(40, 50, 70, 0.9);
             --border-accent: rgba(0, 255, 255, 0.2);
+            --border-card: rgba(255, 255, 255, 0.1);
+            --success: #22d55e;
+            --warning: #fbbf24;
+            --error: #f87171;
+            --code-bg: #1a1a2e;
         }
 
         * {
@@ -39,116 +40,676 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg-primary);
             color: var(--text-primary);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .coming-soon-container {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-        }
-
-        .coming-soon-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(24px);
-            border: 2px solid var(--border-accent);
-            border-radius: 24px;
-            padding: 60px 40px;
-            text-align: center;
-            max-width: 600px;
-            width: 100%;
-            box-shadow: 0 8px 32px rgba(0, 255, 255, 0.1);
-        }
-
-        .coming-soon-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--tanda-cyan), var(--tanda-cyan-light));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 36px;
-            color: var(--bg-primary);
-            margin: 0 auto 30px;
-            box-shadow: 0 4px 16px rgba(0, 255, 255, 0.3);
-        }
-
-        .coming-soon-title {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, var(--tanda-cyan), var(--tanda-cyan-light));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .coming-soon-description {
-            font-size: 18px;
-            color: var(--text-secondary);
-            margin-bottom: 40px;
             line-height: 1.6;
         }
 
-        .back-button {
-            background: linear-gradient(135deg, var(--tanda-cyan), var(--tanda-cyan-light));
-            color: var(--bg-primary);
-            border: none;
-            padding: 16px 32px;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 255, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(127, 255, 216, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 1000;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             text-decoration: none;
-            display: inline-flex;
+            color: var(--text-primary);
+        }
+
+        .header-brand img {
+            width: 36px;
+            height: 36px;
+        }
+
+        .header-brand span {
+            font-weight: 700;
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, var(--tanda-cyan), var(--tanda-cyan-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .header-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .header-links a:hover {
+            color: var(--tanda-cyan);
+        }
+
+        .header-links a.btn-swagger {
+            background: linear-gradient(135deg, var(--tanda-cyan), #00a896);
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .header-links a.btn-swagger:hover {
+            opacity: 0.9;
+            color: #000;
+        }
+
+        .main-container {
+            display: flex;
+            padding-top: 70px;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            bottom: 0;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-card);
+            padding: 24px 0;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-section {
+            padding: 0 20px;
+            margin-bottom: 24px;
+        }
+
+        .sidebar-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 4px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: var(--bg-card);
+            color: var(--tanda-cyan);
+        }
+
+        .sidebar-nav a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px;
+            max-width: 900px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+            scroll-margin-top: 90px;
+        }
+
+        .section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-primary), var(--tanda-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin: 40px 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 24px 0 12px;
+            color: var(--tanda-cyan);
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .section ul {
+            margin-bottom: 16px;
+            padding-left: 24px;
+        }
+
+        .section li {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            border-radius: 12px;
+            margin: 16px 0;
+            overflow: hidden;
+            border: 1px solid var(--border-card);
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .code-lang {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--tanda-cyan);
+            text-transform: uppercase;
+        }
+
+        .code-copy {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .code-copy:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        pre {
+            margin: 0 !important;
+            padding: 16px !important;
+            border-radius: 0 !important;
+            font-size: 0.875rem !important;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace !important;
+        }
+
+        .endpoint-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+        }
+
+        .endpoint-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-2px);
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .method {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .method.get { background: rgba(34, 213, 94, 0.2); color: var(--success); }
+        .method.post { background: rgba(0, 255, 255, 0.2); color: var(--tanda-cyan); }
+        .method.put { background: rgba(251, 191, 36, 0.2); color: var(--warning); }
+        .method.delete { background: rgba(248, 113, 113, 0.2); color: var(--error); }
+
+        .endpoint-path {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .endpoint-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .info-box {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--border-accent);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .info-box.warning {
+            background: rgba(251, 191, 36, 0.1);
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+
+        .info-box.error {
+            background: rgba(248, 113, 113, 0.1);
+            border-color: rgba(248, 113, 113, 0.3);
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .back-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 255, 255, 0.4);
+        .info-box-title i { color: var(--tanda-cyan); }
+        .info-box.warning .info-box-title i { color: var(--warning); }
+        .info-box.error .info-box-title i { color: var(--error); }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        .data-table th, .data-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .data-table th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .data-table td { color: var(--text-secondary); }
+
+        .data-table code {
+            background: var(--bg-card);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); }
+            .content { margin-left: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 0 20px; }
+            .content { padding: 24px 20px; }
+            .section h1 { font-size: 2rem; }
         }
     </style>
-  <script type="module" crossorigin src="/assets/js/documentation-DsswpPIS.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/js/modulepreload-polyfill-YP0FEG5d.js">
-  <link rel="modulepreload" crossorigin href="/assets/js/shared-components-chunk-l0sNRNKZ.js">
-  <link rel="stylesheet" crossorigin href="/assets/css/shared-components-v2-CszIIlFl.css">
-  <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
-  <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
-<link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+</head>
 <body>
-    <div class="coming-soon-container">
-        <div class="coming-soon-card">
-            <div class="coming-soon-icon">
-                <i class="fas fa-book"></i>
-            </div>
-            <h1 class="coming-soon-title">Documentación</h1>
-            <p class="coming-soon-description">
-                Estamos preparando una documentación completa de La Tanda Web3 que incluirá guías de usuario, documentación técnica y tutoriales paso a paso.
-            </p>
-            <a href="home-dashboard.html" class="back-button">
-                <i class="fas fa-arrow-left"></i>
-                Volver al Dashboard
+    <header class="header">
+        <a href="index.html" class="header-brand">
+            <img src="assets/logo-latanda-latest.png" alt="La Tanda">
+            <span>La Tanda</span>
+        </a>
+        <nav class="header-links">
+            <a href="index.html">Inicio</a>
+            <a href="https://latanda.online/docs" target="_blank" class="btn-swagger">
+                <i class="fas fa-book"></i> Swagger UI
             </a>
-        </div>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Getting Started</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#introduction"><i class="fas fa-rocket"></i> Introducción</a></li>
+                    <li><a href="#authentication"><i class="fas fa-key"></i> Autenticación</a></li>
+                    <li><a href="#quickstart"><i class="fas fa-bolt"></i> Inicio Rápido</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">API Reference</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#api-overview"><i class="fas fa-sitemap"></i> Visión General</a></li>
+                    <li><a href="#auth-api"><i class="fas fa-user-lock"></i> Auth</a></li>
+                    <li><a href="#wallet-api"><i class="fas fa-wallet"></i> Wallet</a></li>
+                    <li><a href="#groups-api"><i class="fas fa-users"></i> Grupos</a></li>
+                    <li><a href="#social-api"><i class="fas fa-comments"></i> Social Feed</a></li>
+                    <li><a href="#marketplace-api"><i class="fas fa-store"></i> Marketplace</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Recursos</div>
+                <ul class="sidebar-nav">
+                    <li><a href="#rate-limits"><i class="fas fa-tachometer-alt"></i> Rate Limits</a></li>
+                    <li><a href="#errors"><i class="fas fa-exclamation-triangle"></i> Errores</a></li>
+                    <li><a href="#chain-api"><i class="fas fa-link"></i> Chain API</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <section id="introduction" class="section">
+                <h1>📚 Documentación para Desarrolladores</h1>
+                <p>Bienvenido a la documentación de la API de La Tanda. Aquí encontrarás todo lo necesario para integrar tus aplicaciones con nuestra plataforma fintech colaborativa.</p>
+                
+                <div class="info-box">
+                    <div class="info-box-title"><i class="fas fa-info-circle"></i> Versión Actual</div>
+                    <p>API v1 - La versión base es estable y lista para producción.</p>
+                </div>
+
+                <h2>¿Qué es La Tanda?</h2>
+                <p>La Tanda es una plataforma fintech de ahorro cooperativo que digitaliza el sistema tradicional de Tandras (ROSCAs) — grupos de ahorro rotativo donde cada miembro contribuye periódicamente y recibe el fondo completo en su turno.</p>
+                
+                <p>Nuestra API te permite integrar:</p>
+                <ul>
+                    <li><strong>Gestión de Grupos</strong> - Crear y administrar Tandras</li>
+                    <li><strong>Billetera Digital</strong> - Depósitos, retiros y transferencias</li>
+                    <li><strong>Social Feed</strong> - Publicaciones, likes y comentarios</li>
+                    <li><strong>Marketplace</strong> - Compra/venta entre miembros</li>
+                    <li><strong>Predicción de Lotería</strong> - Análisis estadístico</li>
+                </ul>
+            </section>
+
+            <section id="authentication" class="section">
+                <h2>🔐 Autenticación</h2>
+                <p>La API de La Tanda usa autenticación basada en JWT (JSON Web Tokens). Todos los endpoints protegidos requieren un token válido en el header.</p>
+
+                <h3>Obtener un Token</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">HTTP</span>
+                    </div>
+                    <pre><code class="language-http">POST /api/auth/login
+Content-Type: application/json
+
+{
+  "email": "usuario@ejemplo.com",
+  "password": "tu_contraseña"
+}</code></pre>
+                </div>
+
+                <h3>Usar el Token</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">HTTP</span>
+                    </div>
+                    <pre><code class="language-http">GET /api/groups/my-groups
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</code></pre>
+                </div>
+
+                <div class="info-box warning">
+                    <div class="info-box-title"><i class="fas fa-exclamation-triangle"></i> Importante</div>
+                    <p>El token expira después de 24 horas. Usa el <code>refreshToken</code> para renovar.</p>
+                </div>
+            </section>
+
+            <section id="quickstart" class="section">
+                <h2>⚡ Inicio Rápido</h2>
+
+                <h3>Paso 1: Iniciar Sesión</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">JavaScript</span>
+                    </div>
+                    <pre><code class="language-javascript">const response = await fetch('https://latanda.online/api/auth/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    email: 'tu@email.com',
+    password: 'tu_password'
+  })
+});
+const { token } = await response.json();</code></pre>
+                </div>
+
+                <h3>Paso 2: Obtener tus Grupos</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">JavaScript</span>
+                    </div>
+                    <pre><code class="language-javascript">const groups = await fetch('https://latanda.online/api/groups/my-groups', {
+  headers: { 'Authorization': `Bearer ${token}` }
+}).then(r => r.json());
+console.log(groups);</code></pre>
+                </div>
+            </section>
+
+            <section id="api-overview" class="section">
+                <h2>📡 Visión General de la API</h2>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Módulo</th><th>Prefijo</th><th>Descripción</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Auth</strong></td><td><code>/api/auth/*</code></td><td>Login, registro, refresh, 2FA</td></tr>
+                        <tr><td><strong>Groups</strong></td><td><code>/api/groups/*</code></td><td>CRUD de grupos, miembros</td></tr>
+                        <tr><td><strong>Wallet</strong></td><td><code>/api/wallet/*</code></td><td>Balance, transacciones</td></tr>
+                        <tr><td><strong>Social Feed</strong></td><td><code>/api/feed/social/*</code></td><td>Posts, likes, comentarios</td></tr>
+                        <tr><td><strong>Marketplace</strong></td><td><code>/api/marketplace/*</code></td><td>Productos, órdenes</td></tr>
+                        <tr><td><strong>Admin</strong></td><td><code>/api/admin/*</code></td><td>Dashboard, usuarios</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="auth-api" class="section">
+                <h2>🔑 Endpoints de Autenticación</h2>
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/auth/login</span>
+                    </div>
+                    <p class="endpoint-desc">Iniciar sesión y obtener JWT token.</p>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/auth/register</span>
+                    </div>
+                    <p class="endpoint-desc">Registrar un nuevo usuario.</p>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/auth/refresh</span>
+                    </div>
+                    <p class="endpoint-desc">Renovar token expirado.</p>
+                </div>
+            </section>
+
+            <section id="wallet-api" class="section">
+                <h2>💰 Endpoints de Billetera</h2>
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/wallet/balance</span>
+                    </div>
+                    <p class="endpoint-desc">Obtener balance actual.</p>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/wallet/transactions</span>
+                    </div>
+                    <p class="endpoint-desc">Listar historial.</p>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/wallet/transfer</span>
+                    </div>
+                    <p class="endpoint-desc">Transferir a otro usuario.</p>
+                </div>
+            </section>
+
+            <section id="groups-api" class="section">
+                <h2>👥 Endpoints de Grupos</h2>
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/groups</span>
+                    </div>
+                    <p class="endpoint-desc">Listar grupos disponibles.</p>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/groups</span>
+                    </div>
+                    <p class="endpoint-desc">Crear un nuevo grupo.</p>
+                </div>
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/groups/{id}/contribute</span>
+                    </div>
+                    <p class="endpoint-desc">Hacer contribución.</p>
+                </div>
+            </section>
+
+            <section id="rate-limits" class="section">
+                <h2>🚦 Rate Limits</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Tipo</th><th>Límite</th><th>Descripción</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Auth</strong></td><td>5/min</td><td>Login, registro</td></tr>
+                        <tr><td><strong>API</strong></td><td>5/seg</td><td>Mayoría de endpoints</td></tr>
+                        <tr><td><strong>General</strong></td><td>10/seg</td><td>Endpoints públicos</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="errors" class="section">
+                <h2>⚠️ Manejo de Errores</h2>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">JSON Error</span>
+                    </div>
+                    <pre><code class="language-json">{
+  "success": false,
+  "error": {
+    "code": "INVALID_CREDENTIALS",
+    "message": "Email o contraseña incorrectos"
+  }
+}</code></pre>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Código</th><th>HTTP</th><th>Descripción</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>INVALID_CREDENTIALS</code></td><td>401</td><td>Credenciales incorrectas</td></tr>
+                        <tr><td><code>TOKEN_EXPIRED</code></td><td>401</td><td>Token ha expirado</td></tr>
+                        <tr><td><code>FORBIDDEN</code></td><td>403</td><td>Sin permisos</td></tr>
+                        <tr><td><code>NOT_FOUND</code></td><td>404</td><td>Recurso no existe</td></tr>
+                        <tr><td><code>RATE_LIMITED</code></td><td>429</td><td>Demasiadas solicitudes</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="chain-api" class="section">
+                <h2>⛓️ La Tanda Chain API</h2>
+                <p>Nuestra blockchain integrada permite consultas directas:</p>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/chain/api/cosmos/base/tendermint/v1beta1/blocks/latest</span>
+                    </div>
+                    <p class="endpoint-desc">Obtener último bloque.</p>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/chain/api/cosmos/bank/v1beta1/balances/{address}</span>
+                    </div>
+                    <p class="endpoint-desc">Consultar balance en chain.</p>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-box-title"><i class="fas fa-info-circle"></i> Chain Info</div>
+                    <p><strong>Chain ID:</strong> latanda-testnet-1<br>
+                    <strong>Token:</strong> LTD (1 LTD = 1,000,000 ultd)<br>
+                    <strong>RPC:</strong> https://latanda.online/chain/rpc/<br>
+                    <strong>REST:</strong> https://latanda.online/chain/api/</p>
+                </div>
+            </section>
+        </main>
     </div>
 
-    <!-- Unified Footer -->
-    <div id="latanda-footer" class="auto-footer"></div>
-
-  <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
-  <script nomodule crossorigin id="vite-legacy-polyfill" src="/assets/js/polyfills-legacy-YD97Sv6k.js"></script>
-  <script nomodule crossorigin id="vite-legacy-entry" data-src="/assets/js/documentation-legacy-BVTqHIKe.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
-    <script src="shared-components.js?v=7.20"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-http.min.js"></script>
 </body>
 </html>
